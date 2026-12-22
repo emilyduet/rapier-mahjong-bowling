@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<!-- EmilyDuet:start -->
+<!--
+  麻將保齡球（Rapier＋Tone.js，Claude Opus 5.6 製作）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/rapier-mahjong-bowling/
+  專案：https://github.com/emilyduet/rapier-mahjong-bowling
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/rapier-mahjong-bowling/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "麻將保齡球（Rapier＋Tone.js，Claude Opus 5.6 製作）", "url": "https://emilyduet.github.io/rapier-mahjong-bowling/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/rapier-mahjong-bowling"}</script>
+<!-- EmilyDuet:end -->
+
+<meta name="description" content="球瓶換成 10 張麻將的保齡球。往上滑丟球，滑出弧線球會真的轉彎；打倒的牌湊成對子、順子再加分。打 5 局，計分跟保齡球一樣。"><meta property="og:title" content="麻將保齡球｜手機打開就能玩"><meta property="og:description" content="球瓶換成 10 張麻將的保齡球。往上滑丟球，滑出弧線球會真的轉彎；打倒的牌湊成對子、順子再加分。打 5 局，計分跟保齡球一樣。"><meta property="og:image" content="https://emilyduet.github.io/rapier-mahjong-bowling/media/strike.jpg"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>麻將保齡球</title>
+<style>
+#k-mute{background:rgba(84,22,36,.92)}#k-panel .k-btn.main{background:#c8372d}:root{--ivory:#f7eed8;--jade:#1f7d63;--ink2:#2b2320;--red:#c8372d;--kai:"DFKai-SB","BiauKai","Kaiti TC","STKaiti","Noto Serif TC","PMingLiU",serif}
+#hud{position:fixed;z-index:12;pointer-events:none;left:max(10px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));right:72px}
+#board{display:flex;gap:4px;max-width:560px}
+.fr{flex:1 1 0;min-width:0;background:linear-gradient(#fffaf0,var(--ivory) 60%,#e9dcbc);border-radius:7px 7px 6px 6px;border-bottom:5px solid var(--jade);box-shadow:0 3px 8px rgba(20,8,16,.45);color:var(--ink2);text-align:center;height:50px;position:relative;transition:transform .25s}
+.fr b{display:block;font:800 15px/21px system-ui,sans-serif;letter-spacing:3px;padding-left:3px;color:#8d2f28;height:21px;white-space:nowrap}.fr:nth-child(5) b{letter-spacing:1px;padding-left:1px}.fr em{font:900 14px/18px system-ui,sans-serif;font-style:normal;color:#17624d}.fr em.x{display:inline-block;min-width:17px;margin-right:1px;letter-spacing:0;border-radius:5px;background:var(--red);color:#fff6df;font-size:13px}.fr:nth-child(5) em{font-size:12px}.fr:nth-child(5) em.x{min-width:14px;font-size:11.5px;margin-right:0}
+.fr i{display:block;font:900 21px/26px system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.fr.on{transform:translateY(3px);border-bottom-color:var(--red)}
+.fr.on::after{content:"";position:absolute;left:0;right:0;bottom:-11px;margin:auto;width:0;border:6px solid transparent;border-bottom:0;border-top-color:var(--red)}
+.tot{flex:1.35 1 0;background:linear-gradient(#2b9a7b,#1a6b55);border-bottom-color:#0f4637;color:#fff8e6}.tot b{color:#ffe3a1;font-size:12px;letter-spacing:0;padding:0}.tot i{font-size:25px}
+.fr u{position:absolute;left:0;right:0;top:56px;text-decoration:none;font:900 24px/1 system-ui,sans-serif;color:#ffdc7c;text-shadow:0 2px 3px #3a0f1c,0 0 8px #3a0f1c;animation:pl 1.1s both}.hit i{animation:ht .4s}@keyframes pl{0%{transform:translateY(30px) scale(.4);opacity:0}25%{transform:translateY(8px) scale(1.25);opacity:1}70%{transform:translateY(4px);opacity:1}100%{transform:translateY(-18px);opacity:0}}@keyframes ht{40%{transform:scale(1.35)}}
+#tray{margin-top:15px;min-height:44px;display:flex;align-items:flex-end;gap:6px}
+.g{display:flex;flex-direction:column;align-items:center;gap:2px}.g>div{display:flex}.g span{font:800 13px/16px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#fff;background:var(--red);border-radius:8px;padding:0 7px;white-space:nowrap;animation:tg .35s backwards}
+.g.p span{background:#a8641b}
+#tray canvas{width:25px;height:38px;display:block;margin-right:1px;border-radius:4px;box-shadow:0 2px 0 var(--jade),0 4px 6px rgba(20,8,16,.4);animation:tk .28s backwards cubic-bezier(.2,1.6,.5,1)}
+@keyframes tk{from{transform:translateY(26px) scale(.5);opacity:0}}@keyframes tg{from{transform:scale(0)}}
+#title{position:fixed;left:0;right:0;top:15.5%;z-index:11;text-align:center;pointer-events:none;transition:opacity .45s,transform .45s}
+#title h1{margin:0;font:400 clamp(50px,14.5vw,92px)/1.05 var(--kai);-webkit-text-stroke:1.5px currentColor;color:#fff6df;text-shadow:0 3px 0 #8d2430,0 6px 22px rgba(40,8,30,.7);letter-spacing:.02em}
+#title p{margin:8px 0 0;font-size:17px;font-weight:700;color:#fff3d6;text-shadow:0 1px 6px rgba(40,8,30,.9)}
+#title.off,#tip.off{opacity:0}#title.off{transform:translateY(-24px);transition-delay:.45s}
+#tip{position:fixed;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));z-index:11;text-align:center;pointer-events:none;font-size:18px;font-weight:800;color:#fff6df;text-shadow:0 1px 3px #3a0f1c,0 0 12px rgba(40,8,20,.9);transition:opacity .4s}
+#finger{position:fixed;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.28);box-shadow:0 2px 12px rgba(30,6,20,.45);z-index:21;pointer-events:none;opacity:0}
+#k-toast{top:27%!important;font:400 clamp(54px,17vw,110px)/1.1 var(--kai)!important;-webkit-text-stroke:2px currentColor;text-shadow:0 4px 0 #7c1f2b,0 8px 26px rgba(40,8,30,.65)!important}
+#k-panel{background:rgba(48,12,30,.34)!important;align-items:flex-end!important;padding-bottom:7vh}#k-panel>div{background:linear-gradient(#fffaf0,#f3e6c8)!important;border-bottom:10px solid var(--jade);color:var(--ink2);min-width:min(70vw,300px)}#k-panel h2{font:400 46px/1.1 var(--kai)!important;-webkit-text-stroke:1.2px currentColor;color:var(--red)}#k-panel p{color:#4b3d33!important;font-weight:600}#k-panel p:nth-of-type(1){font-size:30px;font-weight:900;color:#17624d!important}
+@media(min-width:800px){#hud{left:20px;top:16px;right:auto;width:min(46vw,560px)}.fr{height:58px}.fr b{font-size:17px;line-height:24px;height:24px}.fr i{font-size:25px;line-height:30px}.tot i{font-size:29px}#tray canvas{width:32px;height:49px}#title{top:12%}#title h1{font-size:72px}#title p{margin-top:2px}#tip{left:60%;right:auto;bottom:9%;font-size:20px}#k-toast{top:25%!important}#k-panel{align-items:center!important;padding-bottom:0}}
+@media(max-height:480px) and (orientation:landscape){#hud{width:340px;top:10px}.fr{height:46px}.fr b{font-size:14px;line-height:19px;height:19px}.fr i{font-size:19px;line-height:23px}#tray{margin-top:9px}#tray canvas{width:23px;height:35px}#title{top:3%;left:44%}#title h1{font-size:44px}#title p{font-size:14px}#k-toast{top:18%!important;font-size:58px!important}#k-panel>div{padding:14px 26px}}
+</style></head><body>
+<div id="hud"><div id="board"></div><div id="tray"></div></div>
+<div id="title"><h1>麻將保齡球</h1><p id="best"></p></div><div id="tip"></div><div id="finger"></div>
+<script src="vendor/tone/Tone.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","rapier":"./vendor/rapier/rapier.js","kit":"./vendor/kit.js"}}</script>
+<script type="module">
+import {THREE,RAPIER,stage,sounds,play,playAt,music,pool,toast,hint,panel,closePanel,store,tex,rbox,rng,demo,Q,clamp,mix,ease,now,FONT} from 'kit';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const $=s=>document.querySelector(s),KAI='"DFKai-SB","BiauKai","Kaiti TC","STKaiti","Noto Serif TC","PMingLiU",serif';
+
+/* ═════ 數字都放這裡 ═════ */
+const G=16,R=.56,BALL_D=4.5;               // 重力、玉石球半徑、玉石密度（球大約是一張牌的 7 倍重）
+const TW=.8,TH=1.24,TD=.5;                 // 牌的寬、高、厚
+const LW=2.35,GW=1.2;                     // 球道半寬、球溝寬
+const HZ=-13.2,SX=1.04,SZ=.92;             // 第一張牌的位置、左右間隔、前後間隔
+const D0=-12.3,D1=-16.8,PIT=-19.7;        // 升降台前緣、後緣、後面牌坑的底
+const Z0=.6,DRY=-7.2,MU0=.06,MU1=.3;       // 起點；前段上油很滑、後段是乾的，球到乾的地方才會抓地轉彎
+const FN=5,PAIR=2,SEQ=3;
+
+/* ═════ 聲音 ═════ */
+sounds((T,out,rev)=>{
+ const bus=(g,r)=>{const n=new T.Gain(g).connect(out),s=new T.Gain(r).connect(rev);n.connect(s);return n};
+ const tile=bus(1,.14),wood=bus(1,.1),big=bus(1,.3),mus=bus(1.9,.7);
+ const nz=(type,freq,q,dec,vol,to,ft='bandpass')=>{const f=new T.Filter({type:ft,frequency:freq,Q:q}).connect(to);return pool(5,()=>new T.NoiseSynth({noise:{type},envelope:{attack:.0006,decay:dec,sustain:0,release:.02},volume:vol}).connect(f))};
+ const sy=(n,osc,dec,vol,to,a=.0006)=>pool(n,()=>new T.Synth({oscillator:{type:osc},envelope:{attack:a,decay:dec,sustain:0,release:.03},volume:vol}).connect(to));
+ const mb=(n,oct,pd,dec,vol,to)=>pool(n,()=>new T.MembraneSynth({octaves:oct,pitchDecay:pd,envelope:{attack:.001,decay:dec,sustain:0,release:.05},volume:vol}).connect(to));
+ // 麻將：一小撮高頻雜音＋兩個很短的高音，像兩塊硬樹脂碰在一起
+ const cN=nz('white',3600,.8,.016,2,tile),cA=sy(8,'triangle',.04,-5,tile),cB=sy(8,'sine',.026,-8,tile),cC=sy(6,'sine',.055,-13,tile);
+ const kM=mb(6,1.2,.008,.07,-9,wood),kN=nz('pink',1300,.7,.02,-12,wood),kA=sy(5,'triangle',.03,-20,tile);
+ const tM=mb(4,2.2,.03,.22,-5,big),tN=nz('pink',700,.6,.05,-8,big);
+ const pM=mb(4,1.6,.04,.16,-9,wood),pN=nz('brown',300,.5,.09,-6,wood,'lowpass');
+ const gM=mb(3,1,.02,.16,-10,wood);
+ const sM=mb(2,3.2,.06,.6,-3,big),sN=nz('pink',420,.5,.16,-6,big,'lowpass');
+ const gong=pool(2,()=>new T.FMSynth({harmonicity:1.41,modulationIndex:9,oscillator:{type:'sine'},modulation:{type:'sine'},envelope:{attack:.004,decay:2.6,sustain:0,release:.4},modulationEnvelope:{attack:.002,decay:1.5,sustain:.05,release:.4},volume:-6}).connect(big));
+ const bell=pool(6,()=>new T.FMSynth({harmonicity:3.01,modulationIndex:3.2,envelope:{attack:.002,decay:.55,sustain:0,release:.2},modulationEnvelope:{attack:.002,decay:.22,sustain:0,release:.1},volume:-15}).connect(mus));
+ const zi=pool(6,()=>new T.PluckSynth({attackNoise:.7,dampening:3400,resonance:.93,volume:-9}).connect(mus));
+ const bs=pool(3,()=>new T.Synth({oscillator:{type:'triangle'},envelope:{attack:.01,decay:.5,sustain:.05,release:.2},volume:-19}).connect(mus));
+ const rk=nz('white',5200,1.2,.02,-27,mus);
+ const wf=new T.Filter({type:'bandpass',frequency:500,Q:.8}).connect(wood),wh=pool(2,()=>new T.NoiseSynth({noise:{type:'pink'},envelope:{attack:.09,decay:.2,sustain:0,release:.06},volume:-17}).connect(wf));
+ const bf=new T.Filter({type:'bandpass',frequency:950,Q:.7}).connect(wood),br=pool(2,()=>new T.NoiseSynth({noise:{type:'pink'},envelope:{attack:.05,decay:.5,sustain:0,release:.08},volume:-17}).connect(bf));
+ const bd=pool(4,()=>new T.Synth({oscillator:{type:'sine'},envelope:{attack:.004,decay:.06,sustain:0,release:.02},volume:-29}).connect(mus));
+ // 滾動：一直響的低頻雜音＋低音，濾波、音量、顫動速度都跟著球速走
+ const rf=new T.Filter({type:'lowpass',frequency:120,Q:.8}),rg=new T.Gain(0),tr=new T.Gain(.75),lfo=new T.LFO({frequency:3,min:.45,max:1}).start(0);lfo.connect(tr.gain);
+ const rn=new T.Noise('brown').start(0),ro=new T.Oscillator({frequency:46,type:'triangle',volume:-13}).start(0);rn.connect(rf);ro.connect(rf);rf.chain(tr,rg,wood);
+ const F=T.Frequency;const hz=n=>typeof n==='number'?n:F(n).toFrequency();
+ return{
+  clack:(t,v,p=1)=>{const k=.12+.88*v;cN().triggerAttackRelease(.02,t,k);cA().triggerAttackRelease(2050*p,.03,t,k);cB().triggerAttackRelease(3420*p,.02,t,k*.9);if(v>.35)cC().triggerAttackRelease(1180*p,.04,t,k)},
+  knock:(t,v,p=1)=>{kM().triggerAttackRelease(230*p,.06,t,.12+.88*v);kN().triggerAttackRelease(.02,t,.1+.8*v);kA().triggerAttackRelease(1500*p,.02,t,.1+.7*v)},
+  thock:(t,v)=>{tM().triggerAttackRelease(78,.16,t,.2+.8*v);tN().triggerAttackRelease(.05,t,.15+.8*v)},
+  soft:(t,v)=>{pM().triggerAttackRelease(66,.12,t,.15+.8*v);pN().triggerAttackRelease(.08,t,.15+.8*v)},
+  gut:(t,v)=>gM().triggerAttackRelease(140,.12,t,.2+.8*v),
+  slam:t=>{sM().triggerAttackRelease(44,.5,t,1);sN().triggerAttackRelease(.14,t,1)},
+  gong:(t,v=1)=>gong().triggerAttackRelease(98,2.4,t,v),
+  bell:(t,n,v)=>bell().triggerAttackRelease(hz(n),.4,t,v),
+  zi:(t,n,v=1)=>{const p=zi();p.volume.setValueAtTime(-9+20*Math.log10(v),t);p.triggerAttack(hz(n),t)},
+  bass:(t,n,v)=>bs().triggerAttackRelease(hz(n),.35,t,v),
+  shk:(t,v)=>rk().triggerAttackRelease(.02,t,v),
+  whoosh:(t,v)=>{wf.frequency.setValueAtTime(260,t);wf.frequency.linearRampToValueAtTime(900,t+.2);wh().triggerAttackRelease(.2,t,v)},
+  brush:t=>br().triggerAttackRelease(.42,t,.9),
+  bird:(t,n)=>{const b=bd();b.frequency.cancelScheduledValues(t);b.triggerAttackRelease(n,.06,t,.8);b.frequency.setValueAtTime(n,t);b.frequency.linearRampToValueAtTime(n*1.35,t+.05)},
+  roll:(t,v)=>{rg.gain.rampTo(v*.95,.07,t);rf.frequency.rampTo(110+v*480,.07,t);ro.frequency.rampTo(36+v*22,.07,t);lfo.frequency.rampTo(1.5+v*6,.07,t)}
+ }});
+
+/* ═════ 舞台：傍晚的茶樓，月洞門外是夕陽 ═════ */
+const K=await stage({bg:0x3a2747,gravity:[0,-G,0],hz:120,fov:46,env:.42,exposure:1.02,sunI:2.5,area:12.5,sun:[-5.5,13,2]});
+K.light.color.set(0xffe9c9);K.light.target.position.set(0,0,-7.5);K.scene.add(new THREE.HemisphereLight(0xffd2c0,0x5a1d30,.55));
+{const l=new THREE.DirectionalLight(0xff9a6b,.5);l.position.set(-1,7,-26);l.target.position.set(0,0,-10);K.scene.add(l,l.target)}
+const std=o=>new THREE.MeshStandardMaterial(o),mesh=(g,m,x=0,y=0,z=0,sh=0)=>{const a=new THREE.Mesh(g,m);a.position.set(x,y,z);a.castShadow=sh&1;a.receiveShadow=true;K.scene.add(a);return a};
+
+/* ── 牌面：0–8 筒、9–17 條、18–26 萬、27 中、28 發，全部用 canvas 畫 ── */
+const IV='#f8efd9',RD='#c22f27',GN='#1c7a4f',BL='#1f3f7a';
+const CN='一二三四五六七八九';
+const face=(c,k)=>{ // 座標 100×137
+ const carve=f=>{c.save();c.translate(0,1.3);f('rgba(255,255,255,.95)');c.translate(0,-2.3);f('rgba(70,45,20,.42)');c.translate(0,1);f(null);c.restore()};
+ const dot=(o,x,y,r,col)=>{c.fillStyle=o||col;c.beginPath();c.arc(x,y,r,0,7);c.fill();if(o)return;c.strokeStyle=IV;c.lineWidth=r*.13;c.beginPath();c.arc(x,y,r*.74,0,7);c.stroke();c.fillStyle=IV;for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.arc(x+Math.cos(a)*r*.45,y+Math.sin(a)*r*.45,r*.1,0,7);c.fill()}c.beginPath();c.arc(x,y,r*.18,0,7);c.fill()};
+ const stick=(o,x,y,h,col,rot=0)=>{c.save();c.translate(x,y);c.rotate(rot);const w=11.5;c.fillStyle=o||col;c.beginPath();for(const s of[-1,1])c.roundRect(-w/2,s<0?-h/2:1,w,h/2-1,5);c.fill();if(!o){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.8;c.lineCap='round';c.beginPath();for(const s of[-1,1]){c.moveTo(-1.6,s*h*.25-h*.13);c.lineTo(-1.6,s*h*.25+h*.13)}c.stroke()}c.restore()};
+ const ch=(o,s,x,y,z,col,w=2.4)=>{c.font=`${z}px ${KAI}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=c.strokeStyle=o||col;c.lineWidth=w;c.lineJoin='round';c.fillText(s,x,y);c.strokeText(s,x,y)};
+ const n=k%9+1;
+ if(k===27)return carve(o=>ch(o,'中',50,71,92,RD,4));
+ if(k===28)return carve(o=>ch(o,'發',50,71,88,GN,3.4));
+ if(k>=18)return carve(o=>{ch(o,CN[n-1],50,37,56,BL,2.6);ch(o,'萬',50,97,60,RD,2.6)});
+ if(k<9)return carve(o=>{const A=[[[50,69,37,GN]],[[50,37,22,GN],[50,101,22,BL]],[[25,29,17.5,BL],[50,69,17.5,RD],[75,109,17.5,GN]],[[28,37,19,BL],[72,37,19,GN],[28,101,19,GN],[72,101,19,BL]],[[25,31,16.5,BL],[75,31,16.5,GN],[50,69,16.5,RD],[25,107,16.5,GN],[75,107,16.5,BL]],[[29,28,17,GN],[71,28,17,GN],[29,72,17,RD],[71,72,17,RD],[29,110,17,RD],[71,110,17,RD]],[[22,21,12.5,GN],[50,33,12.5,GN],[78,45,12.5,GN],[31,76,15.5,RD],[69,76,15.5,RD],[31,111,15.5,RD],[69,111,15.5,RD]],[0,1,2,3].flatMap(i=>[[31,21+i*32,14.5,BL],[69,21+i*32,14.5,BL]]),[0,1,2].flatMap(i=>[21,50,79].map(x=>[x,28+i*41,13.4,[GN,RD,BL][i]]))][n-1];for(const a of A)dot(o,...a);if(n===1&&!o){c.fillStyle=RD;c.beginPath();c.arc(50,69,15,0,7);c.fill();c.fillStyle=IV;for(let i=0;i<6;i++){c.beginPath();c.ellipse(50+Math.cos(i*1.047)*8,69+Math.sin(i*1.047)*8,4.4,2.4,i*1.047,0,7);c.fill()}}});
+ if(n===1)return carve(o=>{ // 一條：一隻站在竹枝上的麻雀
+  const f=(col,p)=>{c.fillStyle=o||col;c.beginPath();p();c.fill()};
+  f(GN,()=>c.roundRect(12,108,76,8,4));f(GN,()=>c.ellipse(80,99,13,4.5,-.7,0,7));f('#6d3f1f',()=>{c.moveTo(66,82);c.lineTo(90,104);c.lineTo(82,110);c.lineTo(56,94);c.fill()});
+  f('#8a5229',()=>c.ellipse(50,74,25,29,-.35,0,7));if(!o)f('#f3dfb9',()=>c.ellipse(41,81,15,22,-.3,0,7));f('#8a3d22',()=>c.arc(38,41,20,0,7));if(!o){f('#fff6e2',()=>c.ellipse(34,47,12.5,9.5,0,0,7));f('#2b1a14',()=>c.arc(35,48,4.6,0,7));f('#2b1a14',()=>c.arc(28,38,2.7,0,7));f('#5b3218',()=>c.ellipse(60,74,11,21,-.45,0,7))}
+  f('#2b1a14',()=>{c.moveTo(20,39);c.lineTo(6,44);c.lineTo(20,48)});if(!o){c.strokeStyle=RD;c.lineWidth=3;c.beginPath();c.moveTo(44,100);c.lineTo(42,109);c.moveTo(54,101);c.lineTo(54,109);c.stroke()}});
+ carve(o=>{const V=(x,y,h,col=GN,r=0)=>stick(o,x,y,h,col,r);({2:()=>{V(50,38,52);V(50,101,52,BL)},3:()=>{V(50,38,52);V(28,101,52);V(72,101,52)},4:()=>{V(30,38,52);V(70,38,52,BL);V(30,101,52,BL);V(70,101,52)},5:()=>{V(23,38,52);V(77,38,52,BL);V(50,69,52,RD);V(23,101,52,BL);V(77,101,52)},6:()=>{for(const x of[23,50,77]){V(x,38,52);V(x,101,52,BL)}},7:()=>{V(50,23,34,RD);for(const x of[23,50,77]){V(x,69,38);V(x,111,38)}},8:()=>{V(17,38,52);V(83,38,52);V(38,38,50,GN,.42);V(62,38,50,GN,-.42);V(17,101,52,BL);V(83,101,52,BL);V(38,101,50,BL,-.42);V(62,101,50,BL,.42)},9:()=>{for(const y of[26,69,112]){V(23,y,37,GN);V(50,y,37,RD);V(77,y,37,BL)}}})[n]()});
+};
+const AC=8,AR=4,CW=216,CH=336,cv=[];
+const atlas=tex(AC*CW,AR*CH,(c,W,H)=>{c.fillStyle=IV;c.fillRect(0,0,W,H);
+ for(let k=0;k<29;k++){c.save();c.translate(k%AC*CW,(k/AC|0)*CH);const g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#fdf6e4');g.addColorStop(1,'#f3e6c9');c.fillStyle=g;c.fillRect(0,0,CW,CH);c.translate(CW*.075,CH*.11);c.scale(CW*.85/100,CH*.78/137.5);face(c,k);c.restore();
+  const s=document.createElement('canvas');s.width=88;s.height=136;s.getContext('2d').drawImage(c.canvas,k%AC*CW,(k/AC|0)*CH,CW,CH,0,0,88,136);cv.push(s)}
+ const x=29%AC*CW,y=(29/AC|0)*CH;let g=c.createLinearGradient(x,0,x+CW,0);for(const[a,b]of[[0,'#17664f'],[.05,'#1f8265'],[.36,'#27916f'],[.375,'#125242'],[.39,'#e6d6b0'],[.44,IV],[1,IV]])g.addColorStop(a,b);c.fillStyle=g;c.fillRect(x,y,CW,CH)});
+atlas.anisotropy=8;
+const tileGeo=(k,seg=3)=>{const g=rbox(TW,TH,TD,.075,seg),p=g.attributes.position,u=g.attributes.uv,n=p.count/6;g.clearGroups();
+ for(let i=0;i<p.count;i++){const x=p.getX(i)/TW+.5,y=p.getY(i)/TH+.5,z=p.getZ(i)/TD+.5,f=(i/n|0)===4&&k>=0,q=f?k:29;u.setXY(i,(q%AC+(f?x:.02+.96*z))/AC,1-((q/AC|0)+(f?1-y:.1+.8*(1-y)))/AR)}return g};
+const tileMat=std({map:atlas,roughness:.3,metalness:0,envMapIntensity:.9}),TG=Array.from({length:29},(_,k)=>tileGeo(k)),blank=tileGeo(-1,2);
+
+/* ── 球道：竹片拼的，下面放倒影，所以上面那層有一點透 ── */
+const rt=rng(77);
+const planks=(dark)=>tex(512,1024,(c,W,H)=>{const n=11,w=W/n;for(let i=0;i<n;i++){let y=-rt()*400;while(y<H){const h=420+rt()*260,l=(dark?50:56)+rt()*9;c.fillStyle=`hsl(${30+rt()*5} ${52+rt()*9}% ${l}%)`;c.fillRect(i*w,y,w,h);c.globalAlpha=.1;for(let j=0;j<11;j++){c.fillStyle=rt()<.5?'#6a3d16':'#ffe9bd';c.fillRect(i*w+rt()*w,y,1+rt()*1.4,h)}c.globalAlpha=.32;c.fillStyle='#7a4a1e';c.fillRect(i*w,y,w,3);c.globalAlpha=1;y+=h}c.fillStyle='rgba(92,52,20,.5)';c.fillRect(i*w,0,1.6,H)}});
+const laneTop=(z0,z1,map,rough,par=K.scene)=>{const L=z0-z1,m=map.clone();m.wrapT=THREE.RepeatWrapping;m.repeat.set(1,L/9);m.needsUpdate=true;const g=new THREE.PlaneGeometry(LW*2,L).rotateX(-Math.PI/2);const a=new THREE.Mesh(g,std({map:m,roughness:rough,transparent:true,opacity:.84,envMapIntensity:1.1}));a.position.set(0,0,(z0+z1)/2);a.receiveShadow=true;par.add(a);return a};
+const pa=planks(0),pb=planks(1);laneTop(7,DRY,pa,.27);laneTop(DRY,D0,pb,.34);
+const under=mesh(new THREE.BoxGeometry(LW*2,1.5,7-D0),new THREE.MeshBasicMaterial({color:0xb98a52,side:THREE.BackSide}),0,-.752,(7+D0)/2);
+const shaft=mesh(new THREE.BoxGeometry(LW*2,3,D0-D1),std({color:0x7a4a2a,side:THREE.BackSide,roughness:.9}),0,-1.51,(D0+D1)/2);
+// 球道上的記號：起投線、小圓點、箭頭
+{const red=std({color:0xa8232b,roughness:.4}),dk=std({color:0x1c6b55,roughness:.4});const flat=(g,m,x,z)=>{const a=mesh(g,m,x,.006,z);a.rotation.x=-Math.PI/2;return a};flat(new THREE.PlaneGeometry(LW*2,.1),red,0,-.55);
+ const tri=new THREE.Shape([new THREE.Vector2(-.1,-.2),new THREE.Vector2(0,.24),new THREE.Vector2(.1,-.2),new THREE.Vector2(0,-.1)]);const A=[];for(let i=-3;i<=3;i++)A.push(new THREE.ShapeGeometry(tri).rotateX(-Math.PI/2).translate(i*.6,.006,-4.9+Math.abs(i)*.42));mesh(mergeGeometries(A),dk);
+ const C=[];for(let i=-3;i<=3;i++)if(i)C.push(new THREE.CircleGeometry(.055,14).rotateX(-Math.PI/2).translate(i*.6,.006,-1.9));mesh(mergeGeometries(C),dk)}
+// 球溝：漆成暗紅的半圓槽
+{const g=new THREE.CylinderGeometry(GW/2,GW/2,7-D1,18,1,true,-Math.PI/2,Math.PI).rotateX(Math.PI/2),m=std({color:0x64141f,roughness:.48,side:THREE.DoubleSide});for(const s of[-1,1]){mesh(g,m,s*(LW+GW/2),0,(7+D1)/2)}}
+const FX=LW+GW; // 球溝外緣
+/* ── 桌布、牌牆、牌坑 ── */
+const felt=tex(512,512,(c,W,H)=>{c.fillStyle='#6f1f33';c.fillRect(0,0,W,H);for(let i=0;i<16000;i++){c.fillStyle=rt()<.5?'rgba(255,170,170,.05)':'rgba(30,0,12,.09)';c.fillRect(rt()*W,rt()*H,2.4,1.4)}c.strokeStyle='rgba(226,170,96,.34)';c.lineWidth=3;for(const[x,y]of[[0,0],[W,0],[0,H],[W,H],[W/2,H/2]])for(const r of[70,96,122,170]){c.beginPath();c.arc(x,y,r,0,7);c.stroke()}});felt.wrapS=felt.wrapT=THREE.RepeatWrapping;felt.repeat.set(4,7);
+const fm=std({map:felt,roughness:.95,envMapIntensity:.3});
+for(const s of[-1,1]){const f=mesh(new THREE.PlaneGeometry(18,34).rotateX(-Math.PI/2),fm,s*(FX+9),0,-7)}
+const wood=std({color:0x5a2418,roughness:.35}),gold=std({color:0xd9a24a,roughness:.32,metalness:.75});
+{const n=29,im=new THREE.InstancedMesh(blank,tileMat,n*4),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2,0,Math.PI/2,'YXZ')),q2=new THREE.Quaternion,m=new THREE.Matrix4,c=new THREE.Color;let i=0;const e=new THREE.Euler;
+ for(const s of[-1,1])for(let l=0;l<2;l++)for(let j=0;j<n;j++){q2.setFromEuler(e.set(Math.PI/2,Math.PI/2+(rt()-.5)*.05,0,'YXZ'));m.compose(new THREE.Vector3(s*(FX+.68+(rt()-.5)*.05),TD*(l+.5),-19.2+j*.815),q2,new THREE.Vector3(1,1,1));im.setMatrixAt(i,m);im.setColorAt(i++,c.setScalar(.93+rt()*.1))}im.castShadow=im.receiveShadow=true;K.scene.add(im)}
+const quilt=tex(1024,256,(c,W,H)=>{c.fillStyle='#8c2537';c.fillRect(0,0,W,H);for(let x=-1;x<13;x++)for(let y=-1;y<4;y++){const X=x*85+(y&1?42:0),Y=y*85+42,g=c.createRadialGradient(X,Y-12,4,X,Y,56);g.addColorStop(0,'rgba(255,150,140,.32)');g.addColorStop(1,'rgba(40,0,14,.0)');c.fillStyle=g;c.fillRect(X-60,Y-60,120,120)}c.strokeStyle='rgba(40,4,16,.55)';c.lineWidth=4;for(let i=-6;i<20;i++){c.beginPath();c.moveTo(i*85,0);c.lineTo(i*85+256,256);c.moveTo(i*85,0);c.lineTo(i*85-256,256);c.stroke()}});
+mesh(new THREE.BoxGeometry(FX*2+2.4,3.4,.6),std({map:quilt,roughness:.75}),0,-.55,PIT-.3,1);mesh(rbox(FX*2+2.6,.2,.8,.08),gold,0,1.2,PIT-.3,1);
+for(const s of[-1,1])mesh(new THREE.BoxGeometry(1,3.3,D1-PIT+1),std({color:0x3c0f1d,roughness:.9}),s*(FX+.51),-1.7,(D1+PIT)/2-.3);
+/* ── 月洞門和夕陽 ── */
+const GY=2.9,GR=3.7,WZ=-21.4;
+{const sky=tex(1024,640,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);for(const[a,b]of[[0,'#3d2c63'],[.3,'#8a4a80'],[.55,'#e8735f'],[.74,'#ffb272'],[.86,'#ffdca0']])g.addColorStop(a,b);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const s=c.createRadialGradient(560,372,30,560,372,240);s.addColorStop(0,'rgba(255,240,196,.75)');s.addColorStop(1,'rgba(255,220,160,0)');c.fillStyle=s;c.fillRect(0,0,W,H);c.fillStyle='#fff3cf';c.beginPath();c.arc(560,372,62,0,7);c.fill();
+  c.fillStyle='rgba(255,214,180,.5)';for(const[x,y,w]of[[330,250,190],[420,268,120],[640,214,210],[720,232,130],[470,330,90]]){c.beginPath();c.roundRect(x,y,w,9,5);c.fill()}
+  [['#c0647a',430,46,3.1],['#7d4270',470,60,1.7],['#452a55',520,54,5.3]].forEach(([col,y,a,p])=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=6)c.lineTo(x,y-a*(Math.sin(x*.011+p)+.55*Math.sin(x*.027+p*2)+.22*Math.sin(x*.07+p)));c.lineTo(W,H);c.fill()});
+  c.strokeStyle='#33203f';c.lineWidth=2.4;for(const[x,y,s]of[[430,196,11],[462,214,8],[486,190,7],[628,168,9]]){c.beginPath();c.moveTo(x-s,y-s*.5);c.quadraticCurveTo(x-s*.4,y-s*.7,x,y);c.quadraticCurveTo(x+s*.4,y-s*.7,x+s,y-s*.5);c.stroke()}});
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(26,16.25),new THREE.MeshBasicMaterial({map:sky,toneMapped:false}));m.position.set(-1.2,3.4,-33);K.scene.add(m);
+ const wt=tex(2048,1024,(c,W,H)=>{const u=W/36,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f4a4c');g.addColorStop(1,'#357271');c.fillStyle=g;c.fillRect(0,0,W,H);for(let i=0;i<5000;i++){c.fillStyle=rt()<.5?'rgba(255,255,240,.03)':'rgba(0,20,24,.05)';c.fillRect(rt()*W,rt()*H,30*rt(),3)}
+  c.fillStyle='#4a1d1a';c.fillRect(0,H-2.1*u,W,2.1*u);c.fillStyle='#c58d45';c.fillRect(0,H-2.2*u,W,6);for(let x=0;x<36;x+=1.5){c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x*u,H-2*u,4,2*u)}
+  for(const cx of[4.2,10.4,25.6,31.8]){const X=cx*u,Y=H-5.9*u,w=2.1*u,h=2.6*u;const o=()=>{const k=.75*u;c.beginPath();c.moveTo(X-w+k,Y-h);c.lineTo(X+w-k,Y-h);c.lineTo(X+w,Y-h+k);c.lineTo(X+w,Y+h-k);c.lineTo(X+w-k,Y+h);c.lineTo(X-w+k,Y+h);c.lineTo(X-w,Y+h-k);c.lineTo(X-w,Y-h+k);c.closePath()};o();const q=c.createLinearGradient(0,Y-h,0,Y+h);q.addColorStop(0,'#a35a7c');q.addColorStop(1,'#ffbf86');c.fillStyle=q;c.fill();c.save();o();c.clip();c.strokeStyle='#3a1714';c.lineWidth=9;for(let i=-5;i<=5;i++){c.beginPath();c.moveTo(X+i*u*.62,Y-h);c.lineTo(X+i*u*.62,Y+h);c.moveTo(X-w,Y+i*u*.62);c.lineTo(X+w,Y+i*u*.62);c.stroke()}c.restore();o();c.strokeStyle='#4a1d1a';c.lineWidth=20;c.stroke()}});
+ const sh=new THREE.Shape([[-18,0],[18,0],[18,18],[-18,18]].map(a=>new THREE.Vector2(...a))),h=new THREE.Path;h.absarc(0,GY,GR,0,Math.PI*2);sh.holes.push(h);const g=new THREE.ShapeGeometry(sh,64),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,(p.getX(i)+18)/36,p.getY(i)/18);mesh(g,std({map:wt,roughness:.85,envMapIntensity:.4}),0,0,WZ);
+ mesh(new THREE.TorusGeometry(GR,.3,14,72),wood,0,GY,WZ+.1,1);mesh(new THREE.TorusGeometry(GR-.24,.07,8,72),gold,0,GY,WZ+.35)}
+/* ── 旁邊的小東西：燈籠、一排手牌、茶杯 ── */
+{const lt=tex(256,128,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e06a34');g.addColorStop(.5,'#ffc676');g.addColorStop(1,'#d9552c');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='rgba(120,30,16,.5)';for(let i=0;i<16;i++)c.fillRect(i*16,0,2,H)});const lm=std({color:0x33150c,map:lt,emissive:0xffffff,emissiveMap:lt,emissiveIntensity:.85,roughness:.8}),lg=new THREE.SphereGeometry(.85,24,16).scale(1,.82,1);
+ const cap=mergeGeometries([new THREE.CylinderGeometry(.34,.34,.16,16).translate(0,.7,0),new THREE.CylinderGeometry(.34,.34,.16,16).translate(0,-.7,0),new THREE.CylinderGeometry(.02,.02,9,6).translate(0,5.2,0),new THREE.CylinderGeometry(.1,.16,.8,10).translate(0,-1.2,0)]);
+ for(const[x,y,z,s]of[[-5.4,5.3,-18.6,1],[5.4,5.3,-18.6,1],[-8.4,4.7,-11,1.05],[8.4,4.7,-11,1.05]]){mesh(lg,lm,x,y,z).scale.setScalar(s);mesh(cap,gold,x,y,z).scale.setScalar(s)}}
+const rowOf=(ks,x,z,ry,lean=0)=>{const M=new THREE.Matrix4,P=new THREE.Matrix4().compose(new THREE.Vector3(x,0,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)),new THREE.Vector3(1,1,1));return ks.map((k,i)=>TG[k].clone().applyMatrix4(M.makeTranslation((i-(ks.length-1)/2)*.83,TH/2,0)).applyMatrix4(P))};
+mesh(mergeGeometries([...rowOf([0,1,2,10,11,12,27,27],-9.3,-12.6,.42),...rowOf([18,19,20,5,5,28,28,28],9.3,-12.6,-.42),...rowOf([9,13,14,15,24],-8.1,-5.4,.6),...rowOf([3,4,5,8,8],8.1,-5.4,-.6)]),tileMat,0,0,0,1);
+{const p=[[.0,.12],[.55,.12],[.62,0],[.72,0],[.7,.2],[1.0,.6],[1.18,1.25],[1.24,1.6],[1.18,1.6],[1.1,1.25],[.9,.62],[0,.5]].map(a=>new THREE.Vector2(...a)),cm=std({color:0xa9d3c0,roughness:.22,side:THREE.DoubleSide});mesh(new THREE.LatheGeometry(p,40),cm,-6.6,0,-1.6,1);mesh(new THREE.CircleGeometry(1.13,32).rotateX(-Math.PI/2),std({color:0x8a3b12,roughness:.08}),-6.6,1.32,-1.6)}
+
+/* ═════ 物理：不會動的東西 ═════ */
+const T1=(1<<16)|0xfffd; // 牌和球不會碰到麻雀（公平一點）
+const fix=(size,pos,tag,o={})=>K.add({shape:'box',size,pos,type:'fix',tag,hit:false,rest:.12,fric:.5,...o});
+const lane=fix([LW*2,1,7-D0],[0,-.5,(7+D0)/2],'lane',{fric:.3,rest:.1});
+for(const s of[-1,1]){fix([GW,1,7-D1],[s*(LW+GW/2),-1.0,(7+D1)/2],'gutter',{fric:.2});fix([16,4,36],[s*(FX+8),-2,-8],'felt',{fric:.8});fix([TH,TD*2,26.4],[s*(FX+.68),TD,-6.2],'wall',{rest:.3,fric:.4});fix([14,18,1],[s*(GR+7),9,WZ-.5],'gate')}
+fix([40,10,1],[0,GY+GR+5,WZ-.5],'gate');fix([FX*2+2.4,3.4,.6],[0,-.55,PIT-.3],'cushion',{rest:.45,fric:.7});
+const deckG=new THREE.Group;laneTop((D0-D1)/2,(D1-D0)/2,pb,.34,deckG);{const e=mesh(new THREE.BoxGeometry(LW*2,.1,.08),gold,0,-.06,(D0-D1)/2-.04);deckG.add(e);const e2=mesh(new THREE.BoxGeometry(LW*2,.3,.08),gold,0,-.16,(D1-D0)/2);deckG.add(e2)}
+const DZ=(D0+D1)/2;
+const deck=K.add({shape:'box',size:[LW*2-.02,.4,D0-D1-.02],pos:[0,-.004,DZ],parts:[{shape:'box',size:[LW*2-.02,.4,D0-D1-.02],pos:[0,-.2,0]}],type:'kin',tag:'deck',fric:.42,rest:.15,mesh:deckG});
+const PITY=-1.45,pit=K.add({parts:[{shape:'box',size:[FX*2,.6,D1-PIT],pos:[0,-.3,0]}],pos:[0,PITY,(D1+PIT)/2],type:'kin',tag:'pit',fric:.8,rest:.2,mesh:new THREE.Mesh(new THREE.BoxGeometry(FX*2,.1,D1-PIT),std({color:0x3c0f1d,roughness:.95}))});
+// 牌尺：把倒下的牌推進後面的坑
+const barM=new THREE.Group;{const a=new THREE.Mesh(rbox(LW*2+.1,.62,.26,.06),wood);a.castShadow=true;const b=new THREE.Mesh(new THREE.BoxGeometry(LW*2+.12,.05,.28),gold);b.position.y=.2;barM.add(a,b);for(const s of[-1,1]){const w=new THREE.Mesh(rbox(GW-.12,.98,.24,.05),wood);w.position.set(s*(LW+GW/2),-.18,0);barM.add(w)}}
+const bar=K.add({parts:[{shape:'box',size:[LW*2+.1,.62,.26]},...[-1,1].map(s=>({shape:'box',size:[GW-.12,.98,.24],pos:[s*(LW+GW/2),-.18,0]}))],pos:[0,12,-9],type:'kin',tag:'bar',fric:.3,rest:0,mesh:barM,groups:T1});
+
+/* ═════ 玉石球 ═════ */
+const jade=tex(1024,512,(c,W,H)=>{const d=c.createImageData(W,H),r=rng(5),N=64,g=Array.from({length:N*N},r),v=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,w=y-b,s=u*u*(3-2*u),t=w*w*(3-2*w),q=(i,j)=>g[((j%N+N)%N)*N+(i%N+N)%N];return mix(mix(q(a,b),q(a+1,b),s),mix(q(a,b+1),q(a+1,b+1),s),t)};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x/W*8,Y=y/H*4;let n=0,a=.5,f=1;for(let o=0;o<5;o++){n+=a*v(X*f+(o?0:0),Y*f+o*7);a*=.5;f*=2}const vein=Math.pow(1-Math.abs(Math.sin((X*.9+Y*1.3+n*5.2)*1.6)),7),k=clamp((n-.25)*1.7),i=(y*W+x)*4,e=Math.min(1,x/90,(W-x)/90);d.data[i]=mix(38,120,k)+vein*105*e;d.data[i+1]=mix(140,205,k)+vein*45*e;d.data[i+2]=mix(104,160,k)+vein*62*e;d.data[i+3]=255}c.putImageData(d,0,0);
+ // 三個指孔和一圈金線：球有沒有在轉一看就知道
+ c.strokeStyle='#e4b04f';c.lineWidth=9;c.beginPath();for(let x=0;x<=W;x+=8)c.lineTo(x,H*.5+Math.sin(x/W*Math.PI*2)*62);c.stroke();
+ for(const[x,y]of[[238,205],[290,205],[264,262]]){c.fillStyle='#e4b04f';c.beginPath();c.ellipse(x,y,20,18,0,0,7);c.fill();c.fillStyle='#0c2a21';c.beginPath();c.ellipse(x,y,15,13.5,0,0,7);c.fill()}});
+const ballM=new THREE.Mesh(new THREE.SphereGeometry(R,48,32),new THREE.MeshPhysicalMaterial({map:jade,roughness:.2,clearcoat:1,clearcoatRoughness:.06,emissive:0x1d6b4c,emissiveIntensity:.22,envMapIntensity:1.3}));ballM.castShadow=true;
+const ball=K.add({shape:'ball',size:[R],pos:[0,2.2,Z0],density:BALL_D,rest:.18,fric:1,ccd:true,hit:true,tag:'ball',mesh:ballM,groups:T1,ang:.05});ball.cols[0].setFrictionCombineRule(RAPIER.CoefficientCombineRule.Multiply);
+/* 倒影：把牌和球上下顛倒再畫一次，放在半透明的球道下面 */
+const mir=new THREE.Matrix4().makeScale(1,-1,1),refl=m=>{const r=new THREE.Mesh(m.geometry,m.material);r.matrixAutoUpdate=false;K.scene.add(r);m.userData.r=r;return r};refl(ballM);
+const doRef=(m,q)=>{const r=m.userData.r,p=m.position;r.visible=Math.abs(p.x)<LW-.1&&p.y>.3&&p.y<2.6&&p.z>D1+.3;if(r.visible){m.updateMatrix();r.matrix.multiplyMatrices(mir,m.matrix)}};
+
+/* ═════ 牌：發牌、湊牌 ═════ */
+const SPOT=[];for(let r=0;r<4;r++)for(let i=0;i<=r;i++)SPOT.push([(i-r/2)*SX,HZ-r*SZ]);
+let rnd=rng(demo?+(Q.get('seed')||38):(Math.random()*1e9|0));
+const TPL=['SSPP','SSP11','SPP111','SPPP1','SPP111'];
+function deal(){for(;;){const g=[];for(const c of TPL[rnd()*TPL.length|0]){if(c==='S'){const a=(rnd()*3|0)*9+(rnd()*7|0);g.push([a,a+1,a+2])}else if(c==='P'){const a=rnd()<.35?27+(rnd()*2|0):rnd()*27|0;g.push([a,a])}else g.push([rnd()*29|0])}
+  const all=g.flat();if(all.some(k=>all.filter(x=>x===k).length>3))continue;
+  for(let i=g.length;i--;){const j=rnd()*(i+1)|0;[g[i],g[j]]=[g[j],g[i]]}
+  // 同一組的牌盡量放同一邊，打左邊或右邊才有差別
+  const o=SPOT.map((s,i)=>[s[0]+(rnd()-.5)*.7,i]).sort((a,b)=>a[0]-b[0]),out=[];g.flat().forEach((k,i)=>out[o[i][1]]=k);return out}}
+function best(ks){const c=Array(29).fill(0);for(const k of ks)c[k]++;const memo=new Map,rec=i=>{while(i<29&&!c[i])i++;if(i>28)return{s:0,m:[]};const key=i+c.slice(i,i+3).join('')+'|'+c.join('');if(memo.has(key))return memo.get(key);c[i]--;let b=rec(i);c[i]++;const t=(s,m,f)=>{if(f.s+s>b.s)b={s:f.s+s,m:[m,...f.m]}};if(c[i]>1){c[i]-=2;t(PAIR,[i,i],rec(i));c[i]+=2}if(i<27&&i%9<7&&c[i+1]&&c[i+2]){c[i]--;c[i+1]--;c[i+2]--;t(SEQ,[i,i+1,i+2],rec(i));c[i]++;c[i+1]++;c[i+2]++}memo.set(key,b);return b};return rec(0)}
+/* 保齡球計分：r 是每一球倒幾張；回傳每局的球和累計（還算不出來就是 null） */
+function score(r){let i=0,sum=0;const out=[];for(let f=0;f<FN;f++){if(i>=r.length)break;const a=r[i],b=r[i+1],c=r[i+2];
+  if(f<FN-1){if(a===10){const ok=b!==undefined&&c!==undefined;sum=ok&&sum!==null?sum+10+b+c:null;out.push({r:[10],c:sum});i++}else{const sp=a+b===10,ok=b!==undefined&&(!sp||c!==undefined);sum=ok&&sum!==null?sum+a+b+(sp?c:0):null;out.push({r:r.slice(i,i+2),c:sum});i+=2}}
+  else{const l=r.slice(i,i+3),ok=l.length===3||(l.length===2&&a+b<10);sum=ok&&sum!==null?sum+l.reduce((x,y)=>x+y,0):null;out.push({r:l,c:sum})}}return out}
+const marks=l=>{let s='',left=10,one=true;for(const n of l){if(one&&n===10)s+='<em class=x>全</em>';else if(!one&&n===left){s+='<em>補</em>';one=true}else{s+=n||'－';left=10-n;one=!one}}return s};
+
+/* ═════ 遊戲流程（全部跟著物理時間走，示範才會每次一樣） ═════ */
+let tiles=[],S,aim=null;
+const setKin=(b,on)=>{b.body.setBodyType(on?RAPIER.RigidBodyType.KinematicPositionBased:RAPIER.RigidBodyType.Dynamic,true);b.type=on?'kin':'dyn'};
+const up=b=>{const q=b.body.rotation();return 1-2*(q.x*q.x+q.z*q.z)};
+const go=(ph)=>{S.ph=ph;S.t=K.time;S.k=0};
+const LOW=-1.35;
+function rack(){for(const b of tiles)drop(b);tiles=[];deal().forEach((k,i)=>{const m=new THREE.Mesh(TG[k],tileMat);m.castShadow=m.receiveShadow=true;const b=K.add({shape:'rbox',size:[TW,TH,TD,.045],pos:[SPOT[i][0],LOW+TH/2+.006,SPOT[i][1]],density:1,rest:.4,fric:.25,ccd:true,hit:true,tag:'tile',mesh:m,groups:T1,lin:.02,ang:.12});refl(m);b.k=k;b.down=b.cnt=false;setKin(b,true);tiles.push(b)})}
+const drop=b=>{if(b.mesh.userData.r)b.mesh.userData.r.removeFromParent();K.remove(b)};
+function newGame(){for(const b of tiles)drop(b);tiles=[];S={ph:'sink',t:K.time-.3,k:0,rolls:[],bonus:0,hand:0,frame:0,balls:[],tx:0,hold:null,q:null,slow:0,slowV:1,slam:-9,imp:-9,streak:0,thr:null,no:0,rb:0,over:false,first:!S};homeBall();board();tray([]);}
+function homeBall(){if(!S)return;S.tx=0;aim=null;S.home=true;ball.body.setTranslation({x:0,y:1.9,z:Z0},true);ball.p1.set(0,1.9,Z0);ball.p0.copy(ball.p1);ball.body.setRotation({x:-.44,y:.12,z:0,w:.89},true);ball.body.setLinvel({x:0,y:0,z:0},true);ball.body.setAngvel({x:0,y:0,z:0},true)}
+// 先用同一套摩擦公式算一次球大概會走到哪裡，讓弧線的終點就是手指指的地方
+function predict(p,cb){let x=p.x,z=Z0,vx=Math.sin(p.ang)*p.spd,vz=-Math.cos(p.ang)*p.spd,wx=vz/R*.72,wz=p.spin;const dt=1/60;for(let i=0;i<240;i++){const ux=vx+wz*R,uz=vz-wx*R,m=Math.hypot(ux,uz)+1e-6,a=Math.min((z>DRY?MU0:MU1)*G,m/(3.5*dt)),ax=-ux/m*a,az=-uz/m*a;vx+=ax*dt;vz+=az*dt;wx-=az*2.5/R*dt;wz+=ax*2.5/R*dt;x+=vx*dt;z+=vz*dt;cb&&cb(x,z,i);if(z<=HZ+.6)break}return x}
+function aimAt(x0,tx,spin,spd){const p={x:x0,ang:Math.atan((tx-x0)/(Z0-HZ)),spin,spd};for(let i=0;i<4;i++)p.ang=clamp(p.ang+(tx-predict(p))/(Z0-HZ),-.2,.2);return p}
+function throwBall(p){S.home=false;S.thr=p;S.no++;const b=ball.body;b.setTranslation({x:p.x,y:R+.004,z:Z0},true);b.setLinvel({x:Math.sin(p.ang)*p.spd,y:0,z:-Math.cos(p.ang)*p.spd},true);b.setAngvel({x:-Math.cos(p.ang)*p.spd/R*.72,y:p.spin*.12,z:p.spin},true);play('whoosh',clamp(p.spd/16,.4,1));go('roll');$('#title').className='off';tip('')}
+const isDown=b=>b.down||(b.down=up(b)<.77||b.body.translation().y<TH/2-.2||Math.abs(b.body.translation().x)>LW+.35);
+K.onStep((dt,time)=>{if(!S)return;const t=time-S.t,p=ball.body.translation(),v=ball.body.linvel();
+ // 球在起點：手指左右移，球就跟著滾過去
+ if(S.home){ball.body.setLinvel({x:clamp((S.tx-p.x)*14,-14,14),y:v.y,z:(Z0-p.z)*14},true)}
+ ball.cols[0].setFriction(p.z>DRY?MU0/.3:MU1/.3);
+ // 升降台：升牌、降牌、全倒時往上一拍
+ let dy=0;const sl=time-S.slam;if(sl<.05)dy=.38*sl/.05;else if(sl<.45)dy=.38*(1-(sl-.05)/.4)**2;
+ let y=0;if(S.ph==='sink')y=(LOW-.1)*Math.min(1,t/.3)**2;else if(S.ph==='rise')y=(LOW-.1)*(1-Math.min(1,t/.55))**2;
+ K.move(deck,[0,y+dy-.004,DZ]);K.move(pit,[0,PITY+dy*1.15,(D1+PIT)/2]);
+ K.timeScale+=((time<S.slow?S.slowV:1)-K.timeScale)*.12;
+ switch(S.ph){
+ case'sink':if(t>=.3){rack();S.hand=0;S.rb=0;go('rise');play('brush')}break;
+ case'rise':for(const b of tiles)K.move(b,[b.p1.x,y+TH/2+.004,b.p1.z]);if(t>=.56){for(const b of tiles){K.move(b,[b.p1.x,TH/2+.004,b.p1.z]);setKin(b,false);b.body.setLinvel({x:0,y:0,z:0},true);b.body.setAngvel({x:0,y:0,z:0},true)}play('knock',.35,.9);go('ready')}break;
+ case'lift':{ // 站著的牌先提起來，牌尺把倒下的牌推進坑裡
+   const lift=t<.24?t/.24:t<.86?1:Math.max(0,1-(t-.86)/.24),h=lift*lift*(3-2*lift)*1.75;for(const b of tiles)if(b.stay)K.move(b,[b.stay[0],b.stay[1]+h,b.stay[2]]);
+   const by=t<.2?mix(9,.36,t/.2):t<.8?.36:mix(.36,9,(t-.8)/.3),bz=t<.24?-10.6:mix(-10.6,D1-.25,clamp((t-.24)/.5)**1.3);K.move(bar,[0,by,bz]);if(!S.k&&t>.22){S.k=1;play('brush')}
+   if(t>=1.1){for(const b of[...tiles])if(b.stay){K.move(b,b.stay);setKin(b,false);b.body.setLinvel({x:0,y:0,z:0},true);b.body.setAngvel({x:0,y:0,z:0},true);b.stay=null}else{drop(b);tiles.splice(tiles.indexOf(b),1)}play('knock',.4,.9);K.move(bar,[0,12,-9]);go('ready')}break}
+ case'ready':if(S.q&&t>.02){const q=S.q;S.q=null;throwBall(q)}break;
+ case'roll':if(time-S.imp<.02&&S.imp>S.t){S.slow=time+.13;S.slowV=.38;go('crash')}else if(p.z<D1-.4||t>6||(t>1.5&&Math.hypot(v.x,v.z)<.4)){go('crash');S.miss=true}break;
+ case'crash':{let n=0;for(const b of tiles)if(isDown(b))n++;
+   if(n===tiles.length&&!S.clear){S.clear=time;}
+   if(S.clear&&tiles.length===10&&time-S.clear>.02){tally();break}
+   let calm=t>(S.miss?.35:.85);if(calm&&t<2.6)for(const b of tiles){const a=b.body.linvel(),w=b.body.angvel(),q=b.body.translation();if(q.y<-.7)continue;if(Math.hypot(a.x,a.y,a.z)>.35||Math.hypot(w.x,w.y,w.z)>.6){calm=false;break}}
+   if(calm&&t<2.2&&p.z>D1&&Math.hypot(v.x,v.z)>.5)calm=false;if(calm)tally();break}
+ case'strike':if(t>1.02)next();break;
+ case'count':if(t>.42)next();break;
+ }
+ if(demoOn&&!S.over)robot(time);birds(time);rumble(time,p,v)});
+// 數倒下的牌、算分、湊牌
+function tally(){const nw=tiles.filter(b=>isDown(b)&&!b.cnt),all=tiles.length;for(const b of nw)b.cnt=true;const n=nw.length;S.rolls.push(n);S.balls.push(n);S.rb++;S.fell=(S.fell||[]).concat(nw.map(b=>b.k));S.miss=false;S.clear=0;
+ const h=best(S.fell),gain=h.s-S.hand;S.hand=h.s;S.bonus+=gain;const cx=nw.length?nw.reduce((a,b)=>a+b.body.translation().x,0)/n:0;
+ const big=all===10&&n===10,strike=big&&S.rb===1,spare=!strike&&n===all; // 第一球洗溝、第二球全倒，算補中
+ if(big){strike?S.streak++:S.streak=0;S.slam=K.time;S.slow=K.time+.82;S.slowV=.27;for(const b of tiles)b.body.wakeUp();play('slam');playAt(.03,'gong',1);shake=1;toast(spare?'補中！':['全倒！','二連全倒！','三連全倒！','四連全倒！'][Math.min(3,S.streak-1)],2.1,'#ffe7a3');['D5','E5','G5','A5','D6'].forEach((a,i)=>playAt(.25+i*.09,'bell',a,.8));hop(1);go('strike')}
+ else{S.streak=0;if(spare){toast('補中！',1.3,'#d9ffe9');['A4','D5','E5','A5'].forEach((a,i)=>playAt(.05+i*.08,'bell',a,.7));hop(.6)}else if(n)K.pop(n+' 張',[clamp(cx,-1.4,1.4),.5,HZ+4.2],'#fff6df',38);else toast(S.balls.length?'沒打到':'',.9,'#ffe2cf');go('count')}
+ tray(S.fell,h.m,nw.length);board();if(gain>0){const d=.35+Math.min(10,S.fell.length)*.045;setTimeout(()=>{plus(gain);h.m.forEach((m,i)=>{play('clack',.5,1);playAt(i*.1,'bell',m[1]===m[0]?'G5':'B5',.55)})},d*1000)}}
+function next(){const a=S.balls;const n=a.length,last=S.frame===FN-1;let fresh=false,over=false;const rest=tiles.length-tiles.filter(b=>b.down).length;
+ if(!last){if(a[0]===10||n===2){fresh=true;S.frame++;S.balls=[]}}
+ else if(n===3||(n===2&&a[0]+a[1]<10))over=true;else fresh=rest===0;
+ if(over){finish();return}homeBall();
+ if(fresh){S.fell=[];go('sink');setTimeout(()=>tray([]),350)}
+ else{for(const b of tiles)if(!b.down){const q=b.body.translation();b.stay=[q.x,q.y,q.z];setKin(b,true)}go('lift')}board()}
+function finish(){S.over=true;go('over');board();const f=score(S.rolls),s=f[f.length-1].c||0,tt=s+S.bonus,old=store.get('mjbowl-best',0);if(tt>old&&!demoOn)store.set('mjbowl-best',tt);const T=tt>=130?'神人級':tt>=95?'高手級':tt>=65?'有模有樣':tt>=40?'漸入佳境':'再來一場';
+ play('gong',.6);['D5','G5','A5','D6'].forEach((a,i)=>playAt(.15+i*.12,'bell',a,.7));setTimeout(()=>{panel(T,[`總分 ${tt}`,`保齡 ${s} 分　牌型 ＋${S.bonus} 分`,demoOn?'示範結束，換你來打':tt>old?'刷新最高分！':`最高分 ${old}`],demoOn?'換我玩':'再打一場',()=>{demoOn=false;dd=null;fin.style.opacity=0;newGame();title(true)})},700)}
+
+/* ═════ 畫面上的分數和倒下的牌 ═════ */
+$('#board').innerHTML=Array.from({length:FN},()=>'<div class="fr"><b></b><i></i></div>').join('')+'<div class="fr tot"><b></b><i></i></div>';const fr=[...document.querySelectorAll('.fr')];
+function board(){const s=score(S.rolls);let sum=0;for(let f=0;f<FN;f++){const e=s[f];fr[f].children[0].innerHTML=e?marks(e.r):'';fr[f].children[1].textContent=e&&e.c!==null?e.c:'';if(e&&e.c!==null)sum=e.c;fr[f].classList.toggle('on',f===S.frame&&!S.over)}fr[FN].children[0].textContent=S.bonus?'牌型＋'+S.bonus:'總分';fr[FN].children[1].textContent=sum+S.bonus}
+const plus=n=>{const e=document.createElement('u');e.textContent='＋'+n;fr[FN].append(e);fr[FN].classList.add('hit');setTimeout(()=>{e.remove();fr[FN].classList.remove('hit')},1100)};
+function tray(ks,melds=[],fresh=0){const T=$('#tray');T.innerHTML='';const left=[...ks];for(const m of melds)for(const k of m)left.splice(left.indexOf(k),1);left.sort((a,b)=>a-b);let i=0;const put=(l,label,c)=>{const g=document.createElement('div'),d=document.createElement('div');g.className='g '+c;for(const k of l){const e=document.createElement('canvas');e.width=88;e.height=136;e.getContext('2d').drawImage(cv[k],0,0);e.style.animationDelay=i*.045+'s';if(fresh)playAt(.05+i*.045,'clack',.13,1.25);i++;d.append(e)}if(label){const s=document.createElement('span');s.textContent=label;s.style.animationDelay=.3+ks.length*.045+'s';g.append(s)}g.append(d);T.append(g)};
+ for(const m of melds)m[0]===m[1]?put(m,'對子＋'+PAIR,'p'):put(m,'順子＋'+SEQ,'');if(left.length)put(left,'','')}
+const tip=s=>{const e=$('#tip');if(s)e.textContent=s;e.className=s?'':'off'};
+function title(on){const b=store.get('mjbowl-best',0);$('#best').textContent=b?'最高分 '+b:'五局定勝負';$('#title').className=on?'':'off'}
+
+/* ═════ 手指：按住左右移＝移動球，往上滑＝丟，滑出弧度＝轉彎 ═════ */
+let W=1,H=1,PT=true,demoOn=demo;
+const units=()=>{const a=K.project([0,R,Z0]),b=K.project([1,R,Z0]),c=K.project([0,.5,HZ]),d=K.project([1,.5,HZ]);return{bx:b[0]-a[0],px:d[0]-c[0],len:a[1]-c[1]}};
+function gesture(P){const a=P[0],b=P[P.length-1],u=a.y-b.y,dx=b.x-a.x;if(u<H*.045)return null;const L=Math.hypot(u,dx);let ext=0;for(const q of P){const d=((q.x-a.x)*u-(a.y-q.y)*dx)/L;if(Math.abs(d)>Math.abs(ext))ext=d}
+ let bn=ext/L;bn=Math.sign(bn)*Math.max(0,Math.abs(bn)-.018);let i=P.length-1;while(i>0&&b.t-P[i-1].t<.16)i--;const q=P[i],sp=(q.y-b.y)/H/Math.max(.016,b.t-q.t),U=units(),slope=clamp(dx/u,-1.2,1.2);
+ const x0=clamp(S.tx,-LW+R,LW-R),tx=clamp(x0+slope*U.len/U.px*.72,-3.4,3.4);return aimAt(x0,tx,clamp(bn*150,-26,26),mix(9,15.5,clamp((sp-.5)/2.6)))}
+K.pointer({
+ down(e){if(demoOn||!S||S.over||!S.home)return;S.q=null;S.hold={x0:S.tx,P:[{x:e.x,y:e.y,t:now()}],ax:e.x,ay:e.y};hint(null)},
+ move(e){const h=S&&S.hold;if(!h||!S.home)return;if(h.P.length===1&&h.ay-e.y<14){S.tx=clamp(h.x0+(e.x-h.ax)/units().bx,-LW+R,LW-R);h.P[0]={x:e.x,y:e.y,t:now()};return}h.P.push({x:e.x,y:e.y,t:now()});aim=gesture(h.P)},
+ up(e){const h=S&&S.hold;if(!h)return;S.hold=null;aim=null;if(!S.home)return;h.P.push({x:e.x,y:e.y,t:now()});const p=gesture(h.P);if(p){if(S.ph==='ready')throwBall(p);else S.q=p}}});
+// 瞄準時的小點：用上面 predict 算出來的路線，越遠越淡
+const NG=15,guide=new THREE.InstancedMesh(new THREE.CircleGeometry(.1,18).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xc02c24,transparent:true,opacity:.85,depthWrite:false}),NG);guide.frustumCulled=false;K.scene.add(guide);const gm=new THREE.Matrix4;
+const showGuide=p=>{guide.visible=!!p;if(!p)return;const L=[];predict(p,(x,z)=>L.push([x,z]));for(let i=0;i<NG;i++){const z=Z0-.8-i*.62;let j=0;while(j<L.length-1&&L[j][1]>z)j++;const s=1-i/NG*.75;gm.makeScale(s,1,s*1.3).setPosition(L[j][0],.012,z);guide.setMatrixAt(i,gm)}guide.instanceMatrix.needsUpdate=true};
+
+/* ═════ 撞擊聲：大小照物理算出來的撞擊速度 ═════ */
+K.onHit((a,b,v)=>{const s=[a.tag,b.tag],T=s.includes('tile'),B=s.includes('ball'),o=T?(a.tag==='tile'?b.tag:a.tag):B?(a.tag==='ball'?b.tag:a.tag):'',k=clamp((v-.4)/10)**.75,w=K.timeScale<.7?.8:1,p=w*(.92+((a.k||0)*7+(b.k||0)*3)%9*.02);
+ if(T&&o==='tile')play('clack',k,p);
+ else if(T&&o==='ball'){if(S&&S.ph==='roll')S.imp=K.time;const f=clamp(v/14)**.7;play('thock',f);play('clack',f,p*.94);if(v>5&&!demoOn&&navigator.vibrate)try{navigator.vibrate(18)}catch(_){}if(v>4)shake=Math.max(shake,clamp(v/26)*.6)}
+ else if(T)(o==='pit'||o==='cushion'||o==='felt')?v>1.2&&play('soft',k*.8):v>.7&&play('knock',k*.8,p);
+ else if(B){if(o==='cushion'||o==='pit')play('soft',clamp(v/9));else if(o==='gutter')v>.9&&play('gut',clamp(v/6));else if(v>1.4)play('thock',clamp(v/16))}});
+let rl=0,rv=0;function rumble(time,p,v){if(time-rl<.05)return;rl=time;const on=p.y<R+.12&&p.y>-.2&&p.z>D1,k=on&&!S.home?clamp(Math.hypot(v.x,v.z)/15):on&&S.home?clamp(Math.abs(v.x)/16)*.6:0;if(k>.02||rv>0){play('roll',k);rv=k>.02?6:rv-1}}
+
+/* ═════ 觀眾：牌牆上的麻雀（也是真的物體，會跳起來再掉回去） ═════ */
+const birdG=(()=>{const col=(g,h)=>{g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');const c=new THREE.Color(h),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));return g},s=(r,x,y,z,sx,sy,sz,h,rx=0)=>col(new THREE.SphereGeometry(r,14,10).scale(sx,sy,sz).rotateX(rx).translate(x,y,z),h);
+ return mergeGeometries([s(.2,0,0,0,1,.95,1.2,0x8a5229,-.35),s(.18,0,-.035,.05,.95,.92,1.1,0xf0dcb8),s(.145,0,.2,.12,1,.95,1,0x8a3d22),s(.12,0,.165,.155,1.12,.8,.95,0xfff4de),s(.035,.115,.17,.2,.7,1,1,0x2b1a14),s(.035,-.115,.17,.2,.7,1,1,0x2b1a14),s(.022,.075,.235,.235,1,1,1,0x120b08),s(.022,-.075,.235,.235,1,1,1,0x120b08),col(new THREE.ConeGeometry(.035,.1,8).rotateX(Math.PI/2).translate(0,.185,.3),0x2b1a14),col(new THREE.BoxGeometry(.1,.03,.3).rotateX(.35).translate(0,.02,-.32),0x5b3218),s(.13,.13,.0,-.03,.45,.8,1.25,0x5b3218,-.3),s(.13,-.13,.0,-.03,.45,.8,1.25,0x5b3218,-.3)])})();
+const flock=K.swarm(birdG,std({vertexColors:true,roughness:.85}),10),BG=(2<<16)|2,rb=rng(9);
+for(const s of[-1,1]){fix([1.4,.2,14],[s*(FX+.68),TD*2-.1,-12],'perch',{groups:BG,rest:0,fric:1});for(let i=0;i<5;i++){const b=flock.add({shape:'ball',size:[.19],pos:[s*(FX+.52+rb()*.3),TD*2+.2,-9.3-i*1.55-rb()*.5],rot:[0,-s*(1.1-rb()*.7),0],rest:.15,fric:1,lin:.1,groups:BG,tag:'bird',scale:1.15});b.body.setEnabledRotations(false,false,false,true)}}
+let bt=0;const hop=k=>{flock.list.forEach((b,i)=>b.body.applyImpulse({x:0,y:b.mass*(2.6+rb()*2.6)*k,z:0},true));for(let i=0;i<6;i++)playAt(.12+i*.07+rb()*.04,'bird',2900+rb()*900)};
+function birds(t){if(t<bt)return;bt=t+.35+rb()*.9;const b=flock.list[rb()*flock.list.length|0];if(b.p1.y<TD*2+.25)b.body.applyImpulse({x:0,y:b.mass*(1.2+rb()*.9),z:0},true)}
+
+/* ═════ 示範：用一樣的丟球函式，看著真的還站著的牌來瞄準 ═════ */
+let R0=null,dd=null;const fin=$('#finger');
+function robot(time){if(dd){const k=(time-dd.t)/.42;if(k>=1&&S.ph==='ready'){const p=dd.p;dd=null;throwBall(p);return}aim=k>.15?dd.p:null;S.tx=dd.p.x;return}
+ if(!S.home||!(S.ph==='ready'||(S.ph==='rise'&&time-S.t>.2)||(S.ph==='lift'&&time-S.t>.75)))return;R0=R0||rng(1000+ +(Q.get('seed')||38));const g=()=>(R0()+R0()+R0()-1.5)*.55;
+ const live=tiles.filter(b=>!b.down),s=S.no%2?-1:1;let p;
+ if(live.length===10||S.ph==='rise')p=aimAt(s*(R0()*1.1-.5),s*.26+g()*.5,s*(12+R0()*10),12+R0()*2.6);
+ else{const f=live.reduce((a,b)=>b.p1.z>a.p1.z?b:a),near=live.filter(b=>Math.abs(b.p1.x-f.p1.x)<1.3),x=near.reduce((a,b)=>a+b.p1.x,0)/near.length;p=aimAt(clamp(-x*.5,-1,1),x+g()*.3,-Math.sign(x||1)*-(5+R0()*8),12+R0()*2)}
+ dd={t:time,p}}
+function finger(){if(!dd){fin.style.opacity=0;return}const k=clamp((K.time-dd.t)/.42),p=dd.p,U=units(),B=K.project([p.x,R,Z0]),tx=predict(p),L=H*.25,sl=(tx-p.x)*U.px/U.len/.72,b=p.spin/150*L,e=k*k*(3-2*k),x=B[0]+sl*L*e+4*b*e*(1-e),y=B[1]-L*e;fin.style.opacity=Math.min(1,k*6,(1-k)*8+.25);fin.style.transform=`translate(${x}px,${y}px)`}
+
+/* ═════ 鏡頭 ═════ */
+let shake=0,idle=0;const cp=new THREE.Vector3,cl=new THREE.Vector3,tp=new THREE.Vector3,tl=new THREE.Vector3;
+let fv=46;
+function camera(dt,t){const ph=S.ph,q=ball.p1;let r=5,fo=PT?46:28;
+ if(ph==='roll'||((ph==='crash'||ph==='count')&&!S.home)){const z=Math.max(q.z,-9);PT?tp.set(q.x*.15,mix(5.2,3.7,clamp(-z/9)),Math.max(z+6.8,-3.4)):tp.set(q.x*.2,mix(3.9,2.6,clamp(-z/9)),Math.max(z+5.4,-6.4));tl.set(q.x*.1,.7,Math.max(-13.6,z-8));if(ph!=='roll')tl.set(0,.75,-14.2);r=6;if(!PT)fo=36}
+ else if(ph==='strike'){const a=(K.time-S.t)*.55;PT?tp.set(1.4-a*2,2.3,-2.3):tp.set(2.6-a*3.4,1.5,-7);tl.set(0,PT?3:2,-14.6);r=5;if(!PT)fo=38}
+ else if(ph==='over'){const a=Math.sin(t*.25)*1.6;PT?tp.set(a,3.4,-1.5):tp.set(a*1.1,2.8,-4.4);tl.set(0,PT?.4:1.6,-15);r=1.6;if(!PT)fo=36}
+ else{PT?tp.set(0,5.3,7.7):tp.set(0,4.6,10.3);tl.set(0,PT?.2:-.05,PT?-7.2:-7.6);r=ph==='rise'||ph==='sink'?3.2:4.5}
+ const k=1-Math.exp(-dt*r);cp.lerp(tp,k);cl.lerp(tl,k);if(!dt||S.first){S.first=0;cp.copy(tp);cl.copy(tl);fv=fo}fv+=(fo-fv)*k;K.camera.fov=fv;K.camera.updateProjectionMatrix();shake*=Math.exp(-dt*5);K.camera.position.copy(cp);K.camera.position.x+=Math.sin(t*71)*shake*.09;K.camera.position.y+=Math.sin(t*83)*shake*.13;K.camera.lookAt(cl)}
+K.onResize((w,h,p)=>{W=w;H=h;PT=p||w/h<1;if(S)S.first=1;});
+K.onFrame((dt,t)=>{camera(dt,t);doRef(ballM);for(const b of tiles)doRef(b.mesh);showGuide(S.home&&aim&&(aim.x=S.hold?S.tx:aim.x,aim));if(demoOn)finger();
+ // 第一次玩：手指示範。第一球直直往上，第二球示範弧線
+ idle=S.ph==='ready'&&!S.hold&&!demoOn?idle+dt:0;const n=S.no;if((n<2&&idle>.35)||idle>6){const B=K.project([S.tx,R,Z0]),c=n%2;hint(k=>{const e=ease(k);return[B[0]+(c?H*.075*Math.sin(e*Math.PI):0),B[1]-e*H*.26]});tip(n%2?'滑出弧度，球會轉彎':'按住球，往上滑丟出去')}else if(!demoOn){hint(null);if(S.hold||S.ph!=='ready')tip('')}});
+// 背景音樂：五聲音階的撥弦，很小聲
+{const A=['D4','G4','A4','B4','D5','E5','G5'],L=['G2','E2','C3','D3'],M=[4,-1,3,-1,2,-1,3,5,-1,4,-1,-1,2,-1,1,-1, 2,-1,3,-1,5,-1,4,-1,3,-1,2,-1,1,-1,-1,-1, 5,-1,6,-1,5,4,-1,3,-1,-1,4,-1,3,-1,2,-1, 1,-1,2,-1,4,-1,3,-1,-1,2,-1,1,0,-1,-1,-1];
+ music(92,(i,d)=>{const m=M[i%64];if(m>=0)playAt(d,'zi',A[m],i%4?.34:.46);if(i%16===0||i%16===10)playAt(d,'bass',L[(i>>4)%4],i%16?.4:.65);if(i%4===2)playAt(d,'shk',.5)})}
+newGame();title(true);
+K.run();
+</script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/rapier-mahjong-bowling/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/rapier-mahjong-bowling/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body></html>
