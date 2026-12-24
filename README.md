@@ -6,6 +6,8 @@
 
 **直接玩（手機、電腦都可以，不用下載）：https://emilyduet.github.io/rapier-mahjong-bowling/**
 
+影片：https://youtu.be/o0Ine9bVbbM
+
 ![全倒，牌飛起來](media/strike.jpg)
 
 ## 怎麼玩
